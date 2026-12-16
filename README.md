@@ -1,5 +1,17 @@
 # EDA Replatform · Preview 5
 
+**EDA Replatform** is a free desktop app for analog and mixed-signal IC design on Apple Silicon Macs and Windows x64. Draw a schematic, simulate it on your own computer with ngspice and inspect waveforms, spectra and measurements in one window.
+
+- **Schematic editing** with familiar Virtuoso-style shortcuts, unlimited undo and saved revisions. Each result stays tied to the revision that produced it.
+- **Local simulation.** OP, DC, AC, transient and noise analyses run with your own ngspice installation. Your circuits are not uploaded anywhere.
+- **Waveforms and spectra.** Cursors, a waveform calculator, FFT and PSD, plus sigma-delta measurements such as SNDR and ENOB.
+- **Bring your own process.** No PDK or process model is included. You can point the app at a PDK installed on your own machine. Results outside a verified range are labelled as reference only.
+- **AI assistant (Mac).** Ask the built-in chat to measure or edit a circuit. Every change waits for your approval and can be undone. Private projects are protected by a filter that masks model data, paths and keys.
+- **Signed updates.** The app checks for new versions and verifies each update before installing.
+
+This is a preview. Results come from an independent simulator and are not a substitute for foundry sign-off. Each release lists its scope and known limits in the release notes. Installers, update files, the license and third-party notices are published here. Source code is not.
+
+
 [한국어](#한국어) · [English](#english) · [Downloads](https://github.com/Phjrab/eda-replatform-releases/releases)
 
 ## 한국어
