@@ -1854,6 +1854,11 @@ License: MIT
 Source: https://www.npmjs.com/package/scheduler/v/0.28.0
 LICENSE  da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93
 
+vite 7.3.8 (web preload helpers, Mac, Windows)
+License: MIT
+Source: https://www.npmjs.com/package/vite/v/7.3.8
+LICENSE.md (Vite core)  444c5ec3bf7f798af5c5179d734673cbcb115b22b1ef48e6d85bc941ac8777a2
+
 Microsoft.Web.WebView2 1.0.3800.47 (Windows x64 static loader)
 License: BSD 3-Clause and accompanying SDK notices
 Source: https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3800.47
@@ -5352,6 +5357,34 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
+
+
+===== SHA256 444c5ec3bf7f798af5c5179d734673cbcb115b22b1ef48e6d85bc941ac8777a2 / 1163 bytes =====
+# Vite core license
+Vite is released under the MIT license:
+
+MIT License
+
+Copyright (c) 2019-present, VoidZero Inc. and Vite contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
 
 
 ===== SHA256 4455bf75a91154108304cb283e0fea9948c14f13e20d60887cf2552449dea3b1 / 1092 bytes =====

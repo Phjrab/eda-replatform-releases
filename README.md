@@ -1,107 +1,97 @@
-# EDA Replatform · Preview 5
+# EDA Replatform · Preview 6+7
 
-[한국어](#한국어) · [English](#english) · [Downloads](https://github.com/Phjrab/eda-replatform-releases/releases)
+[한국어](#한국어) · [English](#english) · [Downloads](https://github.com/Phjrab/eda-replatform-releases/releases/tag/v0.7.0-preview.7)
 
 ## 한국어
 
-회로도를 편집하고 내 컴퓨터의 ngspice로 해석한 뒤 원본 파형과 측정값을 비교하는 데스크톱 앱입니다. 처음에는 **RC low-pass** 예제로 설치 상태를 확인해 보세요.
+EDA Replatform에서 회로도를 편집하고 내 컴퓨터에서 시뮬레이션한 뒤 파형과 스펙트럼을 살펴보세요. 이번 버전에서는 엔진을 직접 선택하고, 소자별로 어떤 결과를 검증된 범위에서 읽을 수 있는지 확인할 수 있습니다.
 
-| 사용 환경 | 처음 설치할 파일 | 계산에 필요한 도구 |
-| --- | --- | --- |
-| Apple Silicon Mac | `.dmg` | ngspice |
-| Windows x64 | `.exe` 설치 프로그램 | ngspice 콘솔 버전 |
+### 설치 파일 선택
 
-### 다운로드와 무결성 확인
+[이 버전의 배포 페이지](https://github.com/Phjrab/eda-replatform-releases/releases/tag/v0.7.0-preview.7)에서 `v0.7.0-preview.7`의 설치 파일과 `SHA256SUMS`를 함께 받으세요. 설치 파일이 있는 폴더에서 아래 명령으로 확인한 SHA-256 전체가 목록의 같은 파일과 일치해야 합니다.
 
-1. [공식 배포 목록](https://github.com/Phjrab/eda-replatform-releases/releases)에서 `v0.5.0-preview.5`를 찾아 설치 파일과 같은 버전의 `SHA256SUMS`를 받습니다. `.app.tar.gz`, `.sig`, `latest.json`은 업데이트용입니다.
-2. 터미널 또는 PowerShell에서 다운로드 폴더로 이동합니다. 아래 예시의 파일명을 실제로 받은 파일명으로 바꿔 실행하고 같은 이름의 항목과 SHA-256 전체를 비교합니다.
-   - Mac에서 `shasum -a 256 "installer.dmg"`
-   - Windows에서 `Get-FileHash -Algorithm SHA256 -LiteralPath ".\installer.exe"`
-3. 파일이 목록에 없거나 해시가 다르면 실행하지 마세요. 출처를 다시 확인하고 같은 버전의 파일을 다시 받으세요. 해시가 일치해도 배포처를 신뢰할 수 있어야 합니다.
+| 환경 | 설치 파일과 해시 확인 방법 |
+| --- | --- |
+| Apple Silicon Mac | `shasum -a 256 "EDA-Replatform-0.7.0-preview.7-arm64.dmg"` |
+| Windows x64 | `Get-FileHash -Algorithm SHA256 -LiteralPath "EDA-Replatform-0.7.0-preview.7-x64-setup.exe"` |
 
-### 설치와 첫 실행
+- **Mac**에서 디스크 이미지를 열고 앱을 응용 프로그램 폴더로 복사하세요. 디스크 이미지를 꺼낸 뒤 복사한 앱을 여세요.
+- **Windows**에서 설치 프로그램을 실행하세요. 앱은 [Microsoft WebView2 런타임](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)을 사용합니다.
+- 업데이트 파일에는 서명이 있습니다. 설치 앱에는 Apple Developer ID 서명·공증과 Windows 게시자 서명이 없습니다. 출처를 확인할 수 없거나 해시가 다르면 실행하지 마세요. 기기 정책이나 보안 경고를 우회하지 마세요.
 
-**Mac**에서 디스크 이미지를 열고 EDA Replatform을 응용 프로그램 폴더에 복사합니다. Finder에서 디스크 이미지를 꺼낸 뒤 복사한 앱을 엽니다. 이 시험판에는 Apple Developer ID 서명과 공증이 없습니다. 출처와 해시를 확인했고 개발자 확인 경고만 뜬다면 [Apple 안내](https://support.apple.com/en-us/102445)에 따라 **시스템 설정 → 개인정보 보호 및 보안 → 보안**에서 해당 앱의 **그래도 열기**를 선택하고 확인합니다.
+### 계산 엔진 설정
 
-**Windows**에서 설치 프로그램을 실행하고 설치 마법사를 따릅니다. 이 시험판에는 Windows 게시자 서명이 없습니다. 출처와 해시를 확인했고 [SmartScreen](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)에서 평판 경고만 뜬다면 **추가 정보**를 눌러 파일명을 확인한 뒤 **실행**을 선택할 수 있습니다.
+앱에는 ngspice가 포함되지 않습니다. 회로 편집은 따로 할 수 있으며 계산에는 **외부 ngspice 47**이 필요합니다.
 
-손상이나 악성 코드 경고가 뜨거나 기기 정책이 실행을 차단하면 중단하세요. 보안 설정을 끄지 마세요.
+1. **Mac**에서 [Homebrew](https://formulae.brew.sh/formula/ngspice)를 사용한다면 `brew install ngspice`로 설치하고 `ngspice --version`으로 버전을 확인하세요. **Windows**에서는 [공식 다운로드](https://ngspice.sourceforge.io/download.html)에서 ngspice 47의 Windows x64 배포판을 받아 전체를 압축 해제하세요. 콘솔 실행 파일, 초기화 파일과 코드 모델을 원래 폴더 구조로 유지하세요.
+2. 앱의 **설정 → 실행 도구 → 계산 엔진 선택**에서 **선택 정보 확인 → 외부 설치본 찾기**를 누르세요. Windows에서는 버전을 확인할 때 프로그램을 실행하므로 신뢰할 수 있는 설치본만 검색 경로에 두세요.
+3. 표시된 SHA-256을 직접 설치한 실행 파일과 비교하세요. 일치하면 **이 설치본 사용**을 선택하고 작업을 저장한 뒤 앱을 완전히 종료하고 다시 여세요. **현재 엔진**에서 적용 결과를 확인하세요.
+4. 기본 예제를 열고 **실행**을 누르세요. **파형**에서 출력 신호를 고르세요. **배치 → 실행 상세**를 열면 실제 사용한 엔진을 확인할 수 있습니다. 목록이 길면 **패널 찾기**에서 검색하세요. 소자 값을 바꾸면 이전 결과가 과거 입력에 대한 것임을 표시합니다. 새 입력으로 다시 실행해 비교하세요.
 
-### 외부 도구와 첫 계산
+설치본을 찾지 못하면 실행 파일의 전체 경로를 `NGSPICE_BIN`으로 지정한 환경에서 앱을 다시 열고 설치 구조를 확인하세요. 실행 파일을 교체했다면 신뢰할 수 있는 새 파일인지 확인한 뒤 다시 선택하세요.
 
-- **Mac**에서 Homebrew를 사용한다면 [ngspice](https://formulae.brew.sh/formula/ngspice)를 `brew install ngspice`로 설치하세요. 필요하면 [KLayout](https://formulae.brew.sh/cask/klayout)도 `brew install --cask klayout`으로 설치할 수 있습니다.
-- **Windows**에서는 [ngspice의 공식 다운로드](https://ngspice.sourceforge.io/download.html)에서 64비트 안정판 전체를 받아 압축을 풉니다. `ngspice_con.exe`와 초기화 파일, 코드 모델의 폴더 구조를 유지하세요. [KLayout](https://www.klayout.de/build.html)은 선택 사항입니다. 앱을 다시 열고 **Windows 도구 → 도구 다시 확인**에서 경로와 버전을 확인합니다.
-- 실제 계산에는 ngspice가 필요합니다. 앱이 찾지 못하면 `NGSPICE_BIN`을 실행 파일의 전체 경로로 설정하고 그 환경에서 앱을 다시 여세요. 이상적 ΣΔ 예제는 XSPICE가 필요합니다.
-- **새 RC 회로**에서 **Run**을 누르고 **Waveforms**의 출력 신호에서 주파수에 따른 이득과 위상을 확인합니다. R1을 바꾸고 적용하면 이전 파형은 과거 입력의 결과가 됩니다. 다시 **Run**을 눌러 변화한 응답을 확인하고 **저장**으로 사본을 보관하세요.
+### 모델과 결과 읽기
 
-### Mac에서 채팅으로 측정하기
+- PDK, 공정 모델과 변환본은 제공하지 않습니다. GPDK090 기능은 사용 권한이 있는 PDK를 이 컴퓨터에 별도로 등록하고 해당 등록에 맞는 회로 파일을 준비해야 쓸 수 있습니다. 앱의 외부 PDK 설정에서는 기존 등록 정보를 확인하고 회로 파일을 엽니다. 이 화면에서 신규 PDK를 등록할 수는 없습니다.
+- 검증 범위는 소자, 바이어스와 해석 항목마다 다릅니다. 범위 밖이거나 미자격인 결과를 검증된 값으로 사용하지 마세요. 일부 게이트·바디 동작은 참고용입니다. 게이트 누설을 켠 시스템 해석은 아직 수렴하지 않습니다.
+- ΣΔ ADC 장시간 비교는 원본 테스트벤치 조건 때문에 두 엔진 간 일치를 확인하는 데만 사용합니다. 이 구간에서 성능을 추정하지 마세요. Spectre와 대조한 결과는 독립 구현의 비교 근거이며 실제 칩 성능이나 설계 사인오프를 보증하지 않습니다.
+- 레이아웃 확인에는 별도 도구와 규칙이 필요합니다. 일반판에서는 외부 도구를 설치해도 레이아웃 검증이 자동으로 활성화되지 않습니다.
 
-호환되는 서명된 Codex CLI를 설치했다면 **새 RC 회로**에서 값을 바꾸기 전에 **Codex 채팅 → 연결**을 누르세요. 로그인이 필요하면 브라우저에서 직접 완료하세요. 목록에서 이상적 2차 ΣΔ 예제의 OSR 대역 SNDR 측정 질문을 선택하고 **전송 내용 확인**에서 질문과 절차를 읽은 뒤 **질문 보내기**를 누릅니다.
+### AI와 데이터
 
-답변이 끝나면 **ΣΔ 측정 검토**를 펼치세요. **거절**을 누르면 계산을 시작하지 않습니다. 같은 질문을 다시 보내면 새로 검토할 수 있습니다. **한 번 승인**을 누르면 연결을 닫고 별도 예제를 로컬에서 계산하거나 검증된 결과를 다시 사용합니다. **실제 파형과 스펙트럼**에서 입력과 DAC 출력, 전력 스펙트럼 밀도를 볼 수 있습니다. 전체 눈금 사인 조건을 선언하지 않아 ENOB는 미평가로 표시됩니다. 측정값은 외부로 전송하지 않습니다.
+Mac에서는 **설정 → AI 및 제공자**에서 사용 가능한 연결을 확인하세요. 채팅을 사용하지 않아도 회로를 편집하고 계산할 수 있습니다. 자유 입력은 별도 미리보기 없이 선택한 외부 제공자로 전송될 수 있습니다. 보호 필터가 있어도 설계 원문, 모델, 키와 기밀 정보를 입력하지 마세요. 실행 승인 카드에서는 대상과 조건을 확인하고 거절하거나 한 번만 승인하세요. 외부 서비스 요금이 발생할 수 있습니다. Windows에서는 앱 내 AI 채팅 연결을 지원하지 않습니다.
 
 ### 업데이트와 복구
 
-Preview 4에서는 설치 파일로 직접 업그레이드하세요. Preview 5는 창 위쪽 도구 모음 바로 아래의 **업데이트 → 업데이트 확인**에서 안정 채널을 조회합니다. 시험판은 목록에 보이지 않을 수 있으므로 원하는 버전은 공식 배포 목록에서도 확인하세요.
+**설정 → 업데이트 → 업데이트 확인**은 배포 채널의 최신 버전을 확인합니다. 이 시험판이 표시되지 않으면 위의 다운로드 링크에서 버전과 해시를 확인해 직접 설치하세요. 앱에서 업데이트를 진행할 때는 회로, 원문과 측정 조건을 저장한 뒤에만 동의란을 체크하고 **다운로드 및 설치**를 누르세요. 앱이 서명과 버전을 확인합니다. 설치 중에는 앱을 강제로 닫지 마세요. Windows에서는 설치 중 앱이 닫힐 수 있습니다. Mac에서는 설치 완료 후 앱을 종료하세요. 직접 다시 열어 버전과 저장한 회로를 확인하세요.
 
-회로와 원문을 저장하고 계산기·스펙트럼·실험 조건도 별도로 저장하세요. 대상 버전을 확인한 뒤 저장 확인 및 설치 동의란을 체크하고 **다운로드 및 설치**를 누릅니다. 앱은 업데이트 파일의 서명과 대상 버전을 검증합니다. 설치 중 강제로 닫지 마세요. Windows는 설치 때 앱이 종료될 수 있습니다. Mac은 설치 완료 안내가 뜨면 직접 앱을 종료하세요. 두 환경 모두 앱을 직접 다시 열고 버전과 저장한 회로를 확인하세요.
+검증에 실패하면 기존 버전과 데이터를 확인하세요. 자동 복구는 제공하지 않습니다. 필요하면 작업 사본을 백업하고 공식 배포 목록에서 이전 설치 파일을 받아 같은 방법으로 해시를 확인하세요.
 
-검증 실패 시 설치를 중단하고 기존 버전과 데이터를 확인하세요. 시작되지 않으면 먼저 작업 사본을 백업하고 공식 배포 목록에서 이전에 동작한 버전을 받아 해시를 확인한 뒤 설치하세요. 기존 데이터를 삭제하지 말고 회로 사본으로 호환성을 점검하세요. 자동 롤백은 제공하지 않습니다.
-
-### 범위와 이용 조건
-
-- Windows의 AI 채팅은 다음 업데이트에서 제공할 예정입니다. Mac에서는 일부 교육용 회로의 지정된 질문만 보낼 수 있습니다. 비공개 프로젝트에서는 채팅을 사용할 수 없습니다.
-- PDK와 공정 모델은 포함하지 않습니다. 레이아웃 검증에는 도구와 규칙의 별도 연결 설정이 필요합니다. 이 시험판에서는 KLayout만 설치해도 자동 검증이 활성화되지는 않습니다.
-- 비공개 소스의 무료 시험판입니다. 재배포 및 역공학 제한, 관련 예외와 무보증 조건은 동봉된 `LICENSE`를 확인하세요. 제3자 구성요소에는 `THIRD_PARTY_NOTICES`의 조건이 적용됩니다. 중요한 설계는 원본을 보관하고 결과를 독립적으로 검증하세요.
+이 앱은 비공개 소스의 무료 시험판입니다. 사용 조건과 제한은 [LICENSE](LICENSE), 제3자 구성 요소의 조건은 [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES)를 확인하세요.
 
 ## English
 
-Edit a schematic, run ngspice on your computer and compare measurements against the original waveforms. Start with **RC low-pass** to check your installation.
+Edit schematics, simulate locally and review waveforms and spectra in EDA Replatform. This preview lets you select the simulation engine and check which device results fall inside a verified operating range.
 
-| Platform | First installation | Simulation tool |
-| --- | --- | --- |
-| Apple Silicon Mac | `.dmg` | ngspice |
-| Windows x64 | `.exe` installer | ngspice console |
+### Install and verify
 
-### Download and verify
+Download the installer and `SHA256SUMS` for `v0.7.0-preview.7` from the [release page for this version](https://github.com/Phjrab/eda-replatform-releases/releases/tag/v0.7.0-preview.7). Run the command for your platform in the download folder. Compare the entire hash with the entry for the same filename.
 
-1. Find `v0.5.0-preview.5` in the [official releases](https://github.com/Phjrab/eda-replatform-releases/releases). Download the installer for your platform and `SHA256SUMS` from that same release. The updater uses `.app.tar.gz`, `.sig` and `latest.json`.
-2. In Terminal or PowerShell, go to the download folder. Substitute the actual filename below and compare the full SHA-256 digest with the entry for that file.
-   - On Mac, run `shasum -a 256 "installer.dmg"`.
-   - On Windows, run `Get-FileHash -Algorithm SHA256 -LiteralPath ".\installer.exe"`.
-3. Stop if the filename is missing or the digest differs. Check the source before downloading again. A matching digest alone cannot establish trust in the source.
+| Platform | Verify the installer |
+| --- | --- |
+| Apple Silicon Mac | `shasum -a 256 "EDA-Replatform-0.7.0-preview.7-arm64.dmg"` |
+| Windows x64 | `Get-FileHash -Algorithm SHA256 -LiteralPath "EDA-Replatform-0.7.0-preview.7-x64-setup.exe"` |
 
-### Install and open
+- **Mac** — Open the disk image, copy the app to Applications, eject the disk image and launch the copy.
+- **Windows** — Run the installer. The app uses the [Microsoft WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/).
+- Update packages carry an updater signature. The app has no Apple Developer ID signature, Apple notarization or Windows publisher signature. Stop if you cannot verify the source or the hash differs. Respect system warnings and device policies.
 
-**Mac** — Open the disk image. Copy EDA Replatform into Applications, eject the image in Finder and open the copy. This preview has no Apple Developer ID signature or notarization. If you trust the source, the digest matches and macOS only warns about an unidentified developer, follow [Apple’s instructions](https://support.apple.com/en-us/102445). In **System Settings → Privacy & Security → Security**, choose **Open Anyway** for this app and confirm.
+### Set up the engine
 
-**Windows** — Run the installer and follow the wizard. This preview has no Windows publisher signature. If you trust the source, the digest matches and [SmartScreen](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation) only warns about reputation, select **More info**, verify the filename and use **Run anyway** if available.
+You can edit without a simulator. To run an analysis, install **external ngspice 47**. The app does not include ngspice.
 
-Stop on malware or damage warnings, or if device policy blocks the app. Leave system security settings enabled.
+1. On **Mac**, [Homebrew](https://formulae.brew.sh/formula/ngspice) users can run `brew install ngspice`. Check the installed version with `ngspice --version`. On **Windows**, get the Windows x64 build of ngspice 47 from the [official downloads](https://ngspice.sourceforge.io/download.html). Extract the entire package. Keep the console program, initialization files and code models together in their original folders.
+2. Open **설정 → 실행 도구 → 계산 엔진 선택**. Select **선택 정보 확인** to check the current selection, then **외부 설치본 찾기** to find an external installation. On Windows, checking the version runs the program. Use only trusted search locations.
+3. Verify the displayed SHA-256 against the executable you installed. If it matches, click **이 설치본 사용**, save your work, quit and reopen the app. Check **현재 엔진** in the same panel.
+4. Open the built-in example and click **실행** (Run). Select an output in **파형** (Waveforms). Open **배치 → 실행 상세** (Layout → Run details) to identify the engine for that run. Use **패널 찾기** to find the panel if needed. Edit a component value to see the previous result marked as stale. Run again to compare the response.
 
-### Set up tools and run your first circuit
+If the app cannot find the installation, check the directory structure. You can also set `NGSPICE_BIN` to the full path of the executable and launch the app from that environment. If the executable changes, verify the new file before selecting it again.
 
-- On **Mac** with Homebrew, run `brew install ngspice` for [ngspice](https://formulae.brew.sh/formula/ngspice). For optional [KLayout](https://formulae.brew.sh/cask/klayout), run `brew install --cask klayout`.
-- On **Windows**, extract the complete stable 64-bit package from [ngspice downloads](https://ngspice.sourceforge.io/download.html). Keep `ngspice_con.exe`, startup files and code models in their original folder structure. [KLayout](https://www.klayout.de/build.html) is optional. Reopen the app and check the paths and versions under **Windows 도구 → 도구 다시 확인** (Windows tools → Check again).
-- Simulation requires ngspice. If detection fails, set `NGSPICE_BIN` to the executable’s full path and relaunch the app in that environment. The ideal ΣΔ example requires XSPICE.
-- Open **새 RC 회로** (new RC circuit), click **Run** and inspect the output magnitude and phase in **Waveforms**. Change R1 and apply the edit. The previous response now belongs to an older input. Run again to compare the response, then use **저장** (Save) to keep a copy.
+### Models and limits
 
-### Try a guided measurement on Mac
+- No PDKs, process models or converted models are included. GPDK090 features require a separate local registration of your authorized PDK and a matching circuit file. The external PDK panel shows existing registrations and opens matching circuits. It does not register new PDKs.
+- Qualification depends on the device, bias and observable. Treat results outside the verified range and unqualified results as exploratory. Some gate and body behavior is for reference only. System simulation with gate leakage enabled does not yet converge.
+- Conditions in the original testbench limit the long-window ΣΔ ADC comparison to evidence of agreement between engines. Do not infer converter performance from that interval. Comparisons with Spectre evaluate an independent implementation. They do not establish silicon performance or design sign-off.
+- Layout checks require external tools and rules. Installing a layout tool alone does not enable verification in this distribution.
 
-With a compatible signed Codex CLI installed, open a new, unedited RC circuit. Choose **Codex 채팅 → 연결** (Codex chat → Connect). Sign in with ChatGPT in the browser if prompted. Select the ideal second-order ΣΔ question about in-band SNDR. Review the question and procedure under **전송 내용 확인** and select **질문 보내기** (Send).
+### AI and data
 
-After the answer, open **ΣΔ 측정 검토** (Review measurement). **거절** (Reject) leaves the calculation unstarted. To try again, resend the question. **한 번 승인** (Approve once) closes the connection and runs the separate example locally or reuses a verified result. Open **실제 파형과 스펙트럼** to see the input, DAC output and power spectral density. ENOB remains unevaluated because no full-scale sine was declared. The app keeps the measurements local.
+On Mac, check available connections under **설정 → AI 및 제공자**. Chat is optional. Free-form text may go to your selected external provider without a separate preview. Keep confidential information, design files, model text and keys out of chat even with filtering enabled. When an action requires approval, check the scope and conditions on its card, then reject it or approve it once. Provider fees may apply. In-app AI chat connections are unavailable on Windows.
 
-### Update and recover
+### Updates and recovery
 
-Upgrade from Preview 4 using the installer. In Preview 5, open **업데이트 → 업데이트 확인** (Updates → Check for updates) below the top toolbar. This checks the stable channel. Preview releases may only appear on the official releases page.
+Use **설정 → 업데이트 → 업데이트 확인** to check the current release channel. If this preview is absent, follow the download link above and verify the version and hash before installing manually. For in-app updates, save your circuit, source text and measurement settings before giving consent and clicking **다운로드 및 설치**. The updater checks the signature and target version. Allow installation to finish. Windows may close the app during installation. On Mac, quit once installation completes. Reopen the app and verify the version and your saved circuit.
 
-Save circuits and source text first. Save calculator, spectrum and experiment settings separately. Check the offered version, tick the consent box and select **다운로드 및 설치** (Download and install). The app verifies the package signature and target version. Let installation finish. The installer may close the app on Windows. On Mac, quit when installation is complete. Reopen the app manually and verify the version and your saved circuit.
+If verification fails, check the existing version and data. There is no automatic rollback. To recover, back up your work and verify a previous installer from the official releases before using it.
 
-If verification fails, stop and check the existing version and your data. If the app will no longer open, back up your work, download a previously working installer from the official releases and verify its digest before installing. Test compatibility with a copy of your circuit. Keep the original data. There is no automatic rollback.
-
-### Scope and terms
-
-- Chat on Mac supports preset questions on selected educational circuits. Chat is unavailable for private projects. Windows AI chat is planned for a later update.
-- No PDKs or process models are included. Layout verification requires separate tool and rule configuration. Installing KLayout alone does not enable this feature.
-- This free preview is closed source. Read the accompanying `LICENSE` for restrictions on redistribution and reverse engineering, applicable exceptions and the warranty disclaimer. Third-party components are covered by `THIRD_PARTY_NOTICES`. Keep originals and independently verify important design results.
+This is a free, closed-source preview. See [LICENSE](LICENSE) for terms and restrictions and [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES) for third-party terms.
