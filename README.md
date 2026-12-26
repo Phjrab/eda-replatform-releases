@@ -1,19 +1,19 @@
-# EDA Replatform · Preview 6+7
+# EDA Replatform · Preview 8
 
-[한국어](#한국어) · [English](#english) · [Downloads](https://github.com/Phjrab/eda-replatform-releases/releases/tag/v0.7.0-preview.7)
+[한국어](#한국어) · [English](#english) · [Downloads](https://github.com/Phjrab/eda-replatform-releases/releases/tag/v0.8.0-preview.8)
 
 ## 한국어
 
-EDA Replatform에서 회로도를 편집하고 내 컴퓨터에서 시뮬레이션한 뒤 파형과 스펙트럼을 살펴보세요. 이번 버전에서는 엔진을 직접 선택하고, 소자별로 어떤 결과를 검증된 범위에서 읽을 수 있는지 확인할 수 있습니다.
+EDA Replatform에서 회로도를 편집하고 내 컴퓨터에서 시뮬레이션한 뒤 파형과 스펙트럼을 살펴보세요. 이번 버전에서는 Mac의 API 채팅으로 회로를 만들고 고칠 수 있습니다. 회로 변경과 계산은 승인한 뒤에만 실행됩니다.
 
 ### 설치 파일 선택
 
-[이 버전의 배포 페이지](https://github.com/Phjrab/eda-replatform-releases/releases/tag/v0.7.0-preview.7)에서 `v0.7.0-preview.7`의 설치 파일과 `SHA256SUMS`를 함께 받으세요. 설치 파일이 있는 폴더에서 아래 명령으로 확인한 SHA-256 전체가 목록의 같은 파일과 일치해야 합니다.
+[이 버전의 배포 페이지](https://github.com/Phjrab/eda-replatform-releases/releases/tag/v0.8.0-preview.8)에서 `v0.8.0-preview.8`의 설치 파일과 `SHA256SUMS`를 함께 받으세요. 설치 파일이 있는 폴더에서 아래 명령으로 확인한 SHA-256 전체가 목록의 같은 파일과 일치해야 합니다.
 
 | 환경 | 설치 파일과 해시 확인 방법 |
 | --- | --- |
-| Apple Silicon Mac | `shasum -a 256 "EDA-Replatform-0.7.0-preview.7-arm64.dmg"` |
-| Windows x64 | `Get-FileHash -Algorithm SHA256 -LiteralPath "EDA-Replatform-0.7.0-preview.7-x64-setup.exe"` |
+| Apple Silicon Mac | `shasum -a 256 "EDA-Replatform-0.8.0-preview.8-arm64.dmg"` |
+| Windows x64 | `Get-FileHash -Algorithm SHA256 -LiteralPath "EDA-Replatform-0.8.0-preview.8-x64-setup.exe"` |
 
 - **Mac**에서 디스크 이미지를 열고 앱을 응용 프로그램 폴더로 복사하세요. 디스크 이미지를 꺼낸 뒤 복사한 앱을 여세요.
 - **Windows**에서 설치 프로그램을 실행하세요. 앱은 [Microsoft WebView2 런타임](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)을 사용합니다.
@@ -39,7 +39,23 @@ EDA Replatform에서 회로도를 편집하고 내 컴퓨터에서 시뮬레이�
 
 ### AI와 데이터
 
-Mac에서는 **설정 → AI 및 제공자**에서 사용 가능한 연결을 확인하세요. 채팅을 사용하지 않아도 회로를 편집하고 계산할 수 있습니다. 자유 입력은 별도 미리보기 없이 선택한 외부 제공자로 전송될 수 있습니다. 보호 필터가 있어도 설계 원문, 모델, 키와 기밀 정보를 입력하지 마세요. 실행 승인 카드에서는 대상과 조건을 확인하고 거절하거나 한 번만 승인하세요. 외부 서비스 요금이 발생할 수 있습니다. Windows에서는 앱 내 AI 채팅 연결을 지원하지 않습니다.
+채팅은 Mac에서만 쓸 수 있습니다. 채팅 없이도 회로를 편집하고 계산할 수 있습니다. **설정 → AI 및 제공자**에서 연결을 확인하세요.
+
+| 연결 | 할 수 있는 일 |
+| --- | --- |
+| Codex | 질문 |
+| Anthropic, OpenAI, Google의 API 키 | 질문, 회로 변경 제안, 계산 요청 |
+
+- **승인:** 회로 변경, 계산, 결과 요약 전송을 각각 승인합니다. 승인한 변경은 한 번의 실행 취소로 되돌릴 수 있습니다.
+- **전송 범위:** 질문할 때 같은 대화의 이전 질문, 답변과 도구 결과를 다시 보냅니다. 모델이 요청하면 회로의 소자, 값, 연결과 해석 조건도 보냅니다. 파일과 파형 표본은 보내지 않습니다. 측정점이 한두 개인 계산은 결과 요약이 곧 결과 전체입니다.
+- **비공개 회로:** 직접 만들거나 연 회로는 공개로 표시하기 전까지 질문만 할 수 있습니다. 공개 표시는 앱의 확인 창에서만 켤 수 있습니다. 외부 PDK를 쓰거나 넷리스트에서 가져온 회로는 공개로 표시할 수 없습니다.
+- **주의:** 자유 입력은 별도 미리보기 없이 외부 제공자로 전송됩니다. 설계 원문, 모델, 키와 기밀 정보를 입력하지 마세요. 제공자 요금이 발생할 수 있습니다.
+
+**이 버전의 채팅은 실제 AI 제공자(API 키)로 확인하지 않았습니다.** 회로 편집은 모의 제공자로만 시험했습니다. 실제 제공자에서는 다르게 동작할 수 있으니 승인 전에 변경 내용을 확인하세요.
+
+### 긴 계산
+
+Mac에서는 긴 과도 해석이 앱과 따로 실행됩니다. 앱을 닫아도 계산이 이어지고, 다시 열면 진행 상태를 볼 수 있습니다. 전체 중지 단추로는 멈추지 않으므로 긴 계산 알림에서 취소하세요. Windows에서는 아직 지원하지 않습니다.
 
 ### 업데이트와 복구
 
@@ -47,20 +63,22 @@ Mac에서는 **설정 → AI 및 제공자**에서 사용 가능한 연결을 �
 
 검증에 실패하면 기존 버전과 데이터를 확인하세요. 자동 복구는 제공하지 않습니다. 필요하면 작업 사본을 백업하고 공식 배포 목록에서 이전 설치 파일을 받아 같은 방법으로 해시를 확인하세요.
 
+**복구 사본:** 앱을 다시 열면 마지막 회로가 자동으로 열리지 않습니다. **최근 문서와 복구**에서 저장한 회로나 복구 사본을 고르세요. 저장한 회로에서 소자 이동이나 자동 정리를 실행 취소하면 복구 사본에는 취소하기 전 배치가 남습니다. 회로와 값은 같습니다. 되돌린 배치는 저장본에 있습니다.
+
 이 앱은 비공개 소스의 무료 시험판입니다. 사용 조건과 제한은 [LICENSE](LICENSE), 제3자 구성 요소의 조건은 [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES)를 확인하세요.
 
 ## English
 
-Edit schematics, simulate locally and review waveforms and spectra in EDA Replatform. This preview lets you select the simulation engine and check which device results fall inside a verified operating range.
+Edit schematics, simulate locally and review waveforms and spectra in EDA Replatform. In this preview, API chat on Mac can create and edit circuits. Changes and simulations run only after you approve them.
 
 ### Install and verify
 
-Download the installer and `SHA256SUMS` for `v0.7.0-preview.7` from the [release page for this version](https://github.com/Phjrab/eda-replatform-releases/releases/tag/v0.7.0-preview.7). Run the command for your platform in the download folder. Compare the entire hash with the entry for the same filename.
+Download the installer and `SHA256SUMS` for `v0.8.0-preview.8` from the [release page for this version](https://github.com/Phjrab/eda-replatform-releases/releases/tag/v0.8.0-preview.8). Run the command for your platform in the download folder. Compare the entire hash with the entry for the same filename.
 
 | Platform | Verify the installer |
 | --- | --- |
-| Apple Silicon Mac | `shasum -a 256 "EDA-Replatform-0.7.0-preview.7-arm64.dmg"` |
-| Windows x64 | `Get-FileHash -Algorithm SHA256 -LiteralPath "EDA-Replatform-0.7.0-preview.7-x64-setup.exe"` |
+| Apple Silicon Mac | `shasum -a 256 "EDA-Replatform-0.8.0-preview.8-arm64.dmg"` |
+| Windows x64 | `Get-FileHash -Algorithm SHA256 -LiteralPath "EDA-Replatform-0.8.0-preview.8-x64-setup.exe"` |
 
 - **Mac** — Open the disk image, copy the app to Applications, eject the disk image and launch the copy.
 - **Windows** — Run the installer. The app uses the [Microsoft WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/).
@@ -86,12 +104,30 @@ If the app cannot find the installation, check the directory structure. You can 
 
 ### AI and data
 
-On Mac, check available connections under **설정 → AI 및 제공자**. Chat is optional. Free-form text may go to your selected external provider without a separate preview. Keep confidential information, design files, model text and keys out of chat even with filtering enabled. When an action requires approval, check the scope and conditions on its card, then reject it or approve it once. Provider fees may apply. In-app AI chat connections are unavailable on Windows.
+Chat is available on Mac only and is optional. Check connections under **설정 → AI 및 제공자**.
+
+| Connection | What it can do |
+| --- | --- |
+| Codex | Answer questions |
+| Anthropic, OpenAI or Google API key | Answer questions, propose circuit changes and request simulations |
+
+- **Approval:** You approve circuit changes, simulations and sending a result summary separately. One undo reverts an approved change.
+- **What is sent:** Each question resends the earlier questions, answers and tool results of that conversation. If the model asks, the app also sends the circuit's components, values, connections and analysis settings. Files and waveform samples are not sent. For a run with one or two points, the summary is the whole result.
+- **Private circuits:** Circuits you create or open are limited to questions until you mark them as public. Only a confirmation window in the app can do that. Circuits that use an external PDK or were imported from a netlist cannot be marked.
+- **Caution:** Free-form text goes to the external provider without a separate preview. Keep design files, models, keys and confidential information out of chat. Provider fees may apply.
+
+**Chat in this version has not been checked with a real AI provider (API key).** Circuit editing was tested only with a simulated provider. A real provider may behave differently, so review each change before approving it.
+
+### Long simulations
+
+On Mac, a long transient analysis runs separately from the app. It continues after you close the app, and its progress is shown when you reopen it. The global stop button does not stop it. Cancel it from the long-run notice. This is not yet supported on Windows.
 
 ### Updates and recovery
 
 Use **설정 → 업데이트 → 업데이트 확인** to check the current release channel. If this preview is absent, follow the download link above and verify the version and hash before installing manually. For in-app updates, save your circuit, source text and measurement settings before giving consent and clicking **다운로드 및 설치**. The updater checks the signature and target version. Allow installation to finish. Windows may close the app during installation. On Mac, quit once installation completes. Reopen the app and verify the version and your saved circuit.
 
 If verification fails, check the existing version and data. There is no automatic rollback. To recover, back up your work and verify a previous installer from the official releases before using it.
+
+**Recovery copies:** The app does not reopen your last circuit automatically. Choose the saved circuit or its recovery copy under **최근 문서와 복구**. If you undo a part move or an automatic arrangement in a saved circuit, the recovery copy keeps the layout from before the undo. The circuit and values match. The saved copy has the restored layout.
 
 This is a free, closed-source preview. See [LICENSE](LICENSE) for terms and restrictions and [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES) for third-party terms.
