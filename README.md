@@ -1,133 +1,106 @@
-# EDA Replatform · Preview 8
+# EDA Replatform · Preview 9
 
-[한국어](#한국어) · [English](#english) · [Downloads](https://github.com/Phjrab/eda-replatform-releases/releases/tag/v0.8.0-preview.8)
+회로도를 처음 그린다면 **RC 예제로 연습**부터 시작하세요. 편집은 앱만으로 할 수 있습니다. 실제 계산에는 별도로 설치한 **ngspice 47**이 필요합니다. Apple Silicon Mac과 Windows x64에서는 ETRI050 공개 킷을 연결해 소자 특성을 측정하고 여러 조건의 결과를 한 표에서 비교할 수 있습니다.
 
-## 한국어
+| 기능 | Apple Silicon Mac | Windows x64 |
+| --- | --- | --- |
+| 일반 회로 편집과 외부 엔진 계산 | 지원 | 지원 |
+| 일반 회로의 긴 과도 해석과 파형 요약 | 지원 | 지원. 실행 환경에 따라 앱을 닫으면 계산이 중단될 수 있습니다. |
+| 공개 킷 소자 시험과 보호된 킷 회로 계산 | 지원 | 지원 |
+| 선택형 AI 채팅 | 지원. 이 버전에서 실제 AI 제공자(API 키)로 확인하지 않음 | 이 버전에서는 지원하지 않습니다. |
 
-EDA Replatform에서 회로도를 편집하고 내 컴퓨터에서 시뮬레이션한 뒤 파형과 스펙트럼을 살펴보세요. 이번 버전에서는 Mac의 API 채팅으로 회로를 만들고 고칠 수 있습니다. 회로 변경과 계산은 승인한 뒤에만 실행됩니다.
+## 설치 파일 확인하기
 
-### 설치 파일 선택
+[공식 배포 목록](https://github.com/Phjrab/eda-replatform-releases/releases)에서 **`v0.9.0-preview.9`**를 찾으세요. 같은 버전의 설치 파일과 `SHA256SUMS`를 받으세요. 설치 파일이 있는 폴더에서 아래 예시의 파일명을 실제 이름으로 바꿔 실행하고, SHA-256 전체를 목록의 같은 파일과 대조하세요.
 
-[이 버전의 배포 페이지](https://github.com/Phjrab/eda-replatform-releases/releases/tag/v0.8.0-preview.8)에서 `v0.8.0-preview.8`의 설치 파일과 `SHA256SUMS`를 함께 받으세요. 설치 파일이 있는 폴더에서 아래 명령으로 확인한 SHA-256 전체가 목록의 같은 파일과 일치해야 합니다.
+| 환경 | 해시 확인 | 설치 |
+| --- | --- | --- |
+| Mac | 터미널에서 `shasum -a 256 "파일명.dmg"` | 디스크 이미지를 열고 앱을 응용 프로그램 폴더로 복사하세요. 이미지를 꺼낸 뒤 복사한 앱을 여세요. |
+| Windows | PowerShell에서 `Get-FileHash -Algorithm SHA256 -LiteralPath "파일명.exe"` | x64 설치 프로그램을 실행하세요. 앱은 [Microsoft WebView2 런타임](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)을 사용합니다. |
 
-| 환경 | 설치 파일과 해시 확인 방법 |
-| --- | --- |
-| Apple Silicon Mac | `shasum -a 256 "EDA-Replatform-0.8.0-preview.8-arm64.dmg"` |
-| Windows x64 | `Get-FileHash -Algorithm SHA256 -LiteralPath "EDA-Replatform-0.8.0-preview.8-x64-setup.exe"` |
+앱의 업데이트 기능은 업데이트 파일의 서명과 대상 버전을 확인합니다. 설치 앱에는 Apple Developer ID 서명·공증과 Windows 게시자 서명이 없습니다. 출처가 불분명하거나 해시가 다르면 설치하지 마세요. 운영체제의 보안 경고나 기기 정책을 우회하지 마세요.
 
-- **Mac**에서 디스크 이미지를 열고 앱을 응용 프로그램 폴더로 복사하세요. 디스크 이미지를 꺼낸 뒤 복사한 앱을 여세요.
-- **Windows**에서 설치 프로그램을 실행하세요. 앱은 [Microsoft WebView2 런타임](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)을 사용합니다.
-- 업데이트 파일에는 서명이 있습니다. 설치 앱에는 Apple Developer ID 서명·공증과 Windows 게시자 서명이 없습니다. 출처를 확인할 수 없거나 해시가 다르면 실행하지 마세요. 기기 정책이나 보안 경고를 우회하지 마세요.
+## 첫 계산 실행하기
 
-### 계산 엔진 설정
+1. **Mac**에서는 [Homebrew의 ngspice 안내](https://formulae.brew.sh/formula/ngspice)를 참고해 설치하고 `ngspice --version`으로 47인지 확인하세요. **Windows**에서는 [ngspice 공식 다운로드](https://ngspice.sourceforge.io/download.html)에서 47의 Windows x64 배포판을 받으세요. 콘솔 실행 파일과 초기화 파일, 코드 모델이 함께 있도록 전체를 원래 구조대로 압축 해제하세요.
+2. 앱에서 **설정 → 실행 도구 → 계산 엔진 선택**을 열고 **선택 정보 확인 → 외부 설치본 찾기**를 누르세요. Windows는 버전을 확인할 때 프로그램을 실행하므로 신뢰할 수 있는 설치본만 검색 위치에 두세요.
+3. 외부 설치본의 SHA-256을 직접 설치한 실행 파일과 대조하세요. 일치하면 **이 설치본 사용**을 누르고, 작업을 저장한 다음 앱을 완전히 닫았다가 다시 여세요. 같은 화면에서 **현재 엔진**을 확인하세요.
+4. 왼쪽 프로젝트 패널에서 **연습과 예제 → RC 예제로 연습**을 선택하고 **실행**을 누르세요. **파형**에서 출력 신호를 고르고 **배치 → 실행 상세**에서 이번에 사용한 엔진을 확인하세요. 값을 바꾼 뒤에는 다시 실행해야 새 조건의 파형이 나옵니다.
 
-앱에는 ngspice가 포함되지 않습니다. 회로 편집은 따로 할 수 있으며 계산에는 **외부 ngspice 47**이 필요합니다.
+설치본을 찾지 못하면 설치 구조를 확인하세요. `NGSPICE_BIN`에 실행 파일의 전체 경로를 지정한 환경에서 앱을 다시 열 수도 있습니다. 실행 파일을 교체했다면 출처와 해시를 다시 확인하세요.
 
-1. **Mac**에서 [Homebrew](https://formulae.brew.sh/formula/ngspice)를 사용한다면 `brew install ngspice`로 설치하고 `ngspice --version`으로 버전을 확인하세요. **Windows**에서는 [공식 다운로드](https://ngspice.sourceforge.io/download.html)에서 ngspice 47의 Windows x64 배포판을 받아 전체를 압축 해제하세요. 콘솔 실행 파일, 초기화 파일과 코드 모델을 원래 폴더 구조로 유지하세요.
-2. 앱의 **설정 → 실행 도구 → 계산 엔진 선택**에서 **선택 정보 확인 → 외부 설치본 찾기**를 누르세요. Windows에서는 버전을 확인할 때 프로그램을 실행하므로 신뢰할 수 있는 설치본만 검색 경로에 두세요.
-3. 표시된 SHA-256을 직접 설치한 실행 파일과 비교하세요. 일치하면 **이 설치본 사용**을 선택하고 작업을 저장한 뒤 앱을 완전히 종료하고 다시 여세요. **현재 엔진**에서 적용 결과를 확인하세요.
-4. 기본 예제를 열고 **실행**을 누르세요. **파형**에서 출력 신호를 고르세요. **배치 → 실행 상세**를 열면 실제 사용한 엔진을 확인할 수 있습니다. 목록이 길면 **패널 찾기**에서 검색하세요. 소자 값을 바꾸면 이전 결과가 과거 입력에 대한 것임을 표시합니다. 새 입력으로 다시 실행해 비교하세요.
+### 저장한 파형 다시 보기
 
-설치본을 찾지 못하면 실행 파일의 전체 경로를 `NGSPICE_BIN`으로 지정한 환경에서 앱을 다시 열고 설치 구조를 확인하세요. 실행 파일을 교체했다면 신뢰할 수 있는 새 파일인지 확인한 뒤 다시 선택하세요.
+Mac과 Windows에서 저장한 일반 회로를 다시 연 다음 **파형 → 이전 실행 결과** 목록에서 같은 문서와 리비전의 실행을 직접 선택하세요. 이전 파형이 자동으로 표시되지 않아도 기록이 남아 있으면 다시 계산할 필요가 없습니다. 이 목록은 이 기기의 사용자 환경에 저장됩니다.
 
-### 모델과 결과 읽기
+## 공개 킷으로 측정하기
 
-- PDK, 공정 모델과 변환본은 제공하지 않습니다. GPDK090 기능은 사용 권한이 있는 PDK를 이 컴퓨터에 별도로 등록하고 해당 등록에 맞는 회로 파일을 준비해야 쓸 수 있습니다. 앱의 외부 PDK 설정에서는 기존 등록 정보를 확인하고 회로 파일을 엽니다. 이 화면에서 신규 PDK를 등록할 수는 없습니다.
-- 검증 범위는 소자, 바이어스와 해석 항목마다 다릅니다. 범위 밖이거나 미자격인 결과를 검증된 값으로 사용하지 마세요. 일부 게이트·바디 동작은 참고용입니다. 게이트 누설을 켠 시스템 해석은 아직 수렴하지 않습니다.
-- ΣΔ ADC 장시간 비교는 원본 테스트벤치 조건 때문에 두 엔진 간 일치를 확인하는 데만 사용합니다. 이 구간에서 성능을 추정하지 마세요. Spectre와 대조한 결과는 독립 구현의 비교 근거이며 실제 칩 성능이나 설계 사인오프를 보증하지 않습니다.
-- 레이아웃 확인에는 별도 도구와 규칙이 필요합니다. 일반판에서는 외부 도구를 설치해도 레이아웃 검증이 자동으로 활성화되지 않습니다.
+**개발·연동 확인용, 공식 PDK 아님**
 
-### AI와 데이터
+앱에는 킷, 공정 모델, 변환본이 들어 있지 않습니다. [GoodKook의 ETRI050 공개 킷](https://github.com/GoodKook/ETRI-0.5um-CMOS-MPW-Std-Cell-DK)을 사용할 권한과 출처를 확인하고, 원래 폴더 구조를 유지한 로컬 사본을 준비하세요. 다른 설계나 비공개 자료를 이 폴더에 넣지 마세요.
 
-채팅은 Mac에서만 쓸 수 있습니다. 채팅 없이도 회로를 편집하고 계산할 수 있습니다. **설정 → AI 및 제공자**에서 연결을 확인하세요.
+Windows에서는 고정 로컬 드라이브의 원본 폴더를 선택하세요. 폴더 이름에는 한글과 공백을 쓸 수 있습니다. 네트워크 위치와 대체 드라이브, 바로 가기와 연결 지점, 심볼릭 링크, 하드 링크, 오프라인 파일은 사용할 수 없습니다. 폴더 선택을 취소하면 저장된 연결을 다시 읽습니다. 다른 창에서 변경한 연결이 반영될 수 있습니다. 앱의 작업 폴더에서 임시 연결을 만들 수 없거나 운영체제가 계산 프로세스를 격리할 수 없으면 계산을 시작할 수 없습니다. 이때 보안 설정을 해제하지 마세요.
 
-| 연결 | 할 수 있는 일 |
-| --- | --- |
-| Codex | 질문 |
-| Anthropic, OpenAI, Google의 API 키 | 질문, 회로 변경 제안, 계산 요청 |
+계산이 비정상적으로 끝나면 작업 폴더에 회로 정보가 담긴 임시 파일이 남을 수 있습니다. 앱을 다시 열면 앱이 만든 것으로 확인되는 항목만 정리를 시도합니다. 예전 버전의 파일이나 소유 기록이 손상된 항목은 남을 수 있으니 이 폴더를 다른 사람과 공유하지 마세요. Windows에서는 계산 중 시험 앱을 강제 종료한 뒤 같은 사용자 환경에서 다시 열어 해당 작업 폴더가 정리되고 기존 비교 기록이 남아 있는 것을 확인했습니다. 중단된 계산은 다시 실행하세요.
 
-- **승인:** 회로 변경, 계산, 결과 요약 전송을 각각 승인합니다. 승인한 변경은 한 번의 실행 취소로 되돌릴 수 있습니다.
-- **전송 범위:** 질문할 때 같은 대화의 이전 질문, 답변과 도구 결과를 다시 보냅니다. 모델이 요청하면 회로의 소자, 값, 연결과 해석 조건도 보냅니다. 파일과 파형 표본은 보내지 않습니다. 측정점이 한두 개인 계산은 결과 요약이 곧 결과 전체입니다.
-- **비공개 회로:** 직접 만들거나 연 회로는 공개로 표시하기 전까지 질문만 할 수 있습니다. 공개 표시는 앱의 확인 창에서만 켤 수 있습니다. 외부 PDK를 쓰거나 넷리스트에서 가져온 회로는 공개로 표시할 수 없습니다.
-- **주의:** 자유 입력은 별도 미리보기 없이 외부 제공자로 전송됩니다. 설계 원문, 모델, 키와 기밀 정보를 입력하지 마세요. 제공자 요금이 발생할 수 있습니다.
+### 소자 하나로 연결 확인하기
 
-**이 버전의 채팅은 실제 AI 제공자(API 키)로 확인하지 않았습니다.** 회로 편집은 모의 제공자로만 시험했습니다. 실제 제공자에서는 다르게 동작할 수 있으니 승인 전에 변경 내용을 확인하세요.
+1. 왼쪽 프로젝트 패널에서 **문서 → 공개 킷 소자 (개발용) → 킷 폴더 지정…**을 누르고 킷의 최상위 폴더를 선택하세요.
+2. **확인 결과**에서 지정 파일의 해시가 일치하는지 보세요. 파일이 누락됐거나 다르면 폴더와 버전을 확인하세요. 바로 가기나 심볼릭 링크 대신 원본 폴더를 선택하세요. 파일을 고쳐 경고를 없애지 마세요. 두 버전이 표시되면 대조한 파일이 두 버전에서 같다는 뜻입니다.
+3. **단일 MOS 동작점**에서 NMOS 또는 PMOS를 고르고 입력 조건과 단위를 확인한 뒤 **계산**을 누르세요. **최근 결과**에서 각 단자의 전류와 무시된 항목을 함께 읽으세요. 소자 안으로 들어가는 전류가 양수입니다.
 
-### 긴 계산
+### 여러 조건을 같은 표본에서 비교하기
 
-Mac에서는 긴 과도 해석이 앱과 따로 실행됩니다. 앱을 닫아도 계산이 이어지고, 다시 열면 진행 상태를 볼 수 있습니다. 전체 중지 단추로는 멈추지 않으므로 긴 계산 알림에서 취소하세요. Windows에서는 아직 지원하지 않습니다.
+1. **소자함 · 회로도와 특성**에서 저항·커패시터와 MOS 코너 파일의 확인 상태를 살펴보세요. **회로 편집 → 합성 예제**에서 **NMOS · ID–VGS**를 선택하고 **예제 불러오기**를 누르세요.
+2. **해석과 비교 조건**에서 MOS 코너를 고르고 온도(°C)를 쉼표로 구분해 입력하세요. 코너 두 개와 온도 두 개를 고르면 네 조건이 됩니다. **기본**을 남겨 두면 그 조건도 포함됩니다. 코너는 MOS에 적용하고 저항·커패시터에는 기본 파일을 사용합니다.
+3. **순서대로 계산**을 누르세요. 한 묶음에 최대 12개 조건을 한 번에 하나씩 계산합니다. **계산 취소**를 누르면 중단한 묶음은 저장하지 않습니다.
+4. **결과 비교 → 표시할 신호**에서 드레인 전류(ID), gm 또는 gds를 선택하세요. 조건을 눌러 그래프를 바꾸고 **원본 표본**을 움직이면 같은 지점의 값을 표에서 비교할 수 있습니다. 가로축은 접지 기준 전압입니다. 소스 전압이 0이 아니면 게이트 전압에서 소스 전압을 빼야 VGS가 됩니다.
+5. **실행 근거와 원본 신호**에서 엔진과 입력 정보를 확인하세요. 다시 열 때는 **결과 비교 → 이 기기에 저장한 묶음**을 고르세요. **이 회로와 조건으로 편집**을 누르면 당시 입력을 불러옵니다. **이전 킷 확인 기준**이 표시된 결과는 과거 입력의 기록입니다. 현재 조건을 확인하려면 다시 계산하세요.
 
-### 업데이트와 복구
+소자 시험 창은 열린 프로젝트와 별도로 동작합니다. 계산하지 않은 편집은 창을 닫으면 사라집니다. 완료된 묶음은 이 기기에 최근 조건 20건까지 보관하며, 한도를 넘으면 오래된 묶음부터 통째로 제외합니다.
 
-**설정 → 업데이트 → 업데이트 확인**은 배포 채널의 최신 버전을 확인합니다. 이 시험판이 표시되지 않으면 위의 다운로드 링크에서 버전과 해시를 확인해 직접 설치하세요. 앱에서 업데이트를 진행할 때는 회로, 원문과 측정 조건을 저장한 뒤에만 동의란을 체크하고 **다운로드 및 설치**를 누르세요. 앱이 서명과 버전을 확인합니다. 설치 중에는 앱을 강제로 닫지 마세요. Windows에서는 설치 중 앱이 닫힐 수 있습니다. Mac에서는 설치 완료 후 앱을 종료하세요. 직접 다시 열어 버전과 저장한 회로를 확인하세요.
+**결과에 붙은 주의도 함께 읽으세요.** ngspice가 무시한 접합 항목(`n`, `fc`)과 각각의 횟수를 확인하세요. 누설 전류, 바디 전류와 고온 결과는 이 항목들의 영향을 크게 받을 수 있습니다. 온도별 전기 특성 비교만으로 소자의 자체 발열이나 접합 온도를 판단할 수 없습니다. 계산이 끝나도 공정 자격, 제조 적합성이나 실제 칩 성능을 보증하지 않습니다.
 
-검증에 실패하면 기존 버전과 데이터를 확인하세요. 자동 복구는 제공하지 않습니다. 필요하면 작업 사본을 백업하고 공식 배포 목록에서 이전 설치 파일을 받아 같은 방법으로 해시를 확인하세요.
+**기록을 읽을 수 없을 때** 공개 킷 소자 창을 닫지 말고 **읽지 못한 기록을 보관하고 새로 시작**을 누르세요. 앱이 해당 기록을 따로 보관합니다. 열어 둔 창에는 편집 중인 회로와 계산 조건, **회로 변경 취소** 이력이 남습니다. 킷 폴더를 다시 지정하고 연결 상태를 확인한 뒤 계산하세요. 보관한 과거 결과가 자동으로 복원되지는 않습니다.
 
-**복구 사본:** 앱을 다시 열면 마지막 회로가 자동으로 열리지 않습니다. **최근 문서와 복구**에서 저장한 회로나 복구 사본을 고르세요. 저장한 회로에서 소자 이동이나 자동 정리를 실행 취소하면 복구 사본에는 취소하기 전 배치가 남습니다. 회로와 값은 같습니다. 되돌린 배치는 저장본에 있습니다.
+### 직접 그린 회로와 결과 보관하기
 
-이 앱은 비공개 소스의 무료 시험판입니다. 사용 조건과 제한은 [LICENSE](LICENSE), 제3자 구성 요소의 조건은 [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES)를 확인하세요.
+1. 킷 폴더를 확인한 뒤 소자 시험 창을 닫고 기존 작업을 저장하세요. **문서 → 새 공개 킷 회로**를 누르면 별도의 빈 회로도가 열립니다.
+2. 소자함에서 전압원 두 개, 저항 한 개, NMOS 한 개를 놓으세요. 전압원 하나는 전원으로, 다른 하나는 입력으로 사용합니다. **W**를 누르고 아래 표에서 같은 줄에 있는 핀끼리 직접 연결하세요. 선이 교차하기만 해서는 연결되지 않습니다.
 
-## English
+   | 공통 소스 증폭기의 연결점 | 연결할 핀 |
+   | --- | --- |
+   | 전원 | 전원 양극, 저항 한쪽 |
+   | 출력 | 저항 반대쪽, NMOS D |
+   | 입력 | 입력 전압원 양극, NMOS G |
+   | 접지 | 두 전압원 음극, NMOS S와 B |
 
-Edit schematics, simulate locally and review waveforms and spectra in EDA Replatform. In this preview, API chat on Mac can create and edit circuits. Changes and simulations run only after you approve them.
+3. 표의 **접지** 행에 있는 네 핀을 서로 연결한 뒤 한 곳에만 기준 접지를 지정하세요. 상단 도구 모음에서 **라벨**과 **접속점** 사이의 **접지**를 선택하고 전원용 전압원의 음극(−) 핀을 한 번만 누르세요. 핀 옆에 **GND** 또는 접지 기호가 보이면 다음 단계로 넘어가세요. **접지** 도구로 같은 핀을 다시 누르면 접지가 해제됩니다.
+4. **해석과 코너 설정**에서 동작점(OP)을 선택하고 **실행**을 누르세요. **파형**에서 출력 전압과 전원 전류를 살펴보세요. 전압원 전류는 양극으로 들어가는 방향이 양수입니다. 소신호 해석(AC)에서는 입력 전압원에만 **AC 입력 1 V**를 켜세요. AC 결과는 **결과 신호**를 고르고 표본을 움직여 읽을 수 있습니다. Mac에서는 직류 스윕(DC) 결과도 같은 방식으로 읽습니다. Windows 앱에서 확인한 일반 킷 회로 해석은 OP와 AC입니다.
+5. 편집을 이어가려면 **사본 저장…**으로 회로를 보관하세요. 배선 중인 초안도 저장할 수 있습니다. 계산한 회로를 다시 열면 저장 당시의 결과와 출처를 볼 수 있습니다. Windows에서는 앱을 정상 종료한 뒤 같은 사용자 환경에서 **열기…**로 회로 사본을 열어 재계산 없이 AC 파형을 확인했습니다. 재계산하려면 이 기기에서 킷과 엔진을 다시 확인해야 합니다.
+6. **파형** 또는 **실행 상세**에서 **결과 JSON 내보내기…**를 누르면 등급과 조건, 무시 항목, 주의를 포함한 결과 파일을 따로 저장합니다. 이 파일에는 회로 편집 정보가 없습니다.
 
-### Install and verify
+회로도에서 소자 위치만 변경하면 결과가 유지됩니다. 배선·치수·전압·코너·온도·해석을 바꾸면 현재 결과가 지워지므로 비교할 기록은 먼저 저장하세요.
 
-Download the installer and `SHA256SUMS` for `v0.8.0-preview.8` from the [release page for this version](https://github.com/Phjrab/eda-replatform-releases/releases/tag/v0.8.0-preview.8). Run the command for your platform in the download folder. Compare the entire hash with the entry for the same filename.
+**공개 킷을 사용해도 사용자의 회로는 보호됩니다.** 공개 표시, 채팅, 일반 CLI·MCP 연결, 그림 내보내기와 레이아웃 전송은 차단됩니다. 회로 사본과 결과 파일에는 설계 정보가 들어 있으니 로컬에서 관리하세요.
 
-| Platform | Verify the installer |
-| --- | --- |
-| Apple Silicon Mac | `shasum -a 256 "EDA-Replatform-0.8.0-preview.8-arm64.dmg"` |
-| Windows x64 | `Get-FileHash -Algorithm SHA256 -LiteralPath "EDA-Replatform-0.8.0-preview.8-x64-setup.exe"` |
+## 긴 과도 해석의 파형 읽기
 
-- **Mac** — Open the disk image, copy the app to Applications, eject the disk image and launch the copy.
-- **Windows** — Run the installer. The app uses the [Microsoft WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/).
-- Update packages carry an updater signature. The app has no Apple Developer ID signature, Apple notarization or Windows publisher signature. Stop if you cannot verify the source or the hash differs. Respect system warnings and device policies.
+먼저 일반 회로를 저장한 뒤 과도 해석(TRAN)에서 출력 간격과 종료 시각을 정하세요. **긴 계산으로 실행**을 선택해야 큰 파형의 요약을 볼 수 있습니다. 일반 실행이나 외부 PDK·개발용 킷·OSDI 해석에는 이 요약을 적용하지 않습니다.
 
-### Set up the engine
+- **실행 전**에는 예상 크기와 여유 공간을 확인하세요. 해석기가 중간 시점을 추가로 저장할 수 있습니다. 긴 계산은 별도 프로세스에서 최대 24시간 실행하며 원본 파일 한도는 1 GiB입니다. Windows에서 분리 실행 경고가 보이면 계산이 끝날 때까지 앱과 실행 환경을 열어 두세요.
+- **실행 후** 전체 숫자 배열이 256 MiB를 넘어 파형이 요약으로 보관되면 **이번 파형 요약 보기**를 누르세요. 신호를 고르면 처음·마지막 표본과 구간별 최솟값·최댓값을 원래 시각 순으로 볼 수 있습니다. 표시 점 수와 원본 점 수를 구별하고 커서로 원본 위치·시각·단위를 읽으세요.
+- **다시 보려면** 같은 기기에서 원래 파일을 열고 TRAN을 선택한 뒤 **저장한 파형 요약**을 누르세요. 계산한 버전과 현재 회로가 다르면 **이전 실행**으로 표시됩니다. 다른 이름으로 저장하거나 파일만 복사하면 로컬 파형 기록이 따라가지 않습니다.
+- **계산을 멈추려면** 긴 계산 알림에서 **긴 계산 취소**를 누르세요. **읽기 취소**는 요약 조회만 중단합니다.
 
-You can edit without a simulator. To run an analysis, install **external ngspice 47**. The app does not include ngspice.
+요약은 최대 256개 신호, 신호당 4,096점, 총 65,536점까지 표시합니다. 점 사이의 선은 보기용입니다. 요약은 자동 측정·FFT·계산기·내보내기나 AI·CLI·MCP 입력에 쓰지 않습니다. 전체 표본이 필요하면 시간 해상도를 유지하면서 더 짧은 구간을 따로 계산하세요.
 
-1. On **Mac**, [Homebrew](https://formulae.brew.sh/formula/ngspice) users can run `brew install ngspice`. Check the installed version with `ngspice --version`. On **Windows**, get the Windows x64 build of ngspice 47 from the [official downloads](https://ngspice.sourceforge.io/download.html). Extract the entire package. Keep the console program, initialization files and code models together in their original folders.
-2. Open **설정 → 실행 도구 → 계산 엔진 선택**. Select **선택 정보 확인** to check the current selection, then **외부 설치본 찾기** to find an external installation. On Windows, checking the version runs the program. Use only trusted search locations.
-3. Verify the displayed SHA-256 against the executable you installed. If it matches, click **이 설치본 사용**, save your work, quit and reopen the app. Check **현재 엔진** in the same panel.
-4. Open the built-in example and click **실행** (Run). Select an output in **파형** (Waveforms). Open **배치 → 실행 상세** (Layout → Run details) to identify the engine for that run. Use **패널 찾기** to find the panel if needed. Edit a component value to see the previous result marked as stale. Run again to compare the response.
+## 데이터 보호와 업데이트
 
-If the app cannot find the installation, check the directory structure. You can also set `NGSPICE_BIN` to the full path of the executable and launch the app from that environment. If the executable changes, verify the new file before selecting it again.
+- Mac 채팅은 선택 사항입니다. 질문을 보낼 때 이전 대화와 도구 결과도 외부 제공자에게 전달될 수 있으며 요금이 발생할 수 있습니다. 자유 입력에 기밀 정보를 적지 마세요. 지원되는 일반 회로를 공개로 표시하면 요청에 따라 소자·값·연결·해석 조건도 전송될 수 있습니다. Codex는 질문만 지원합니다. 회로 편집을 지원하는 연결에서는 변경, 실행, 결과 요약 전송을 각각 확인한 뒤 승인하세요. 한두 점뿐인 결과는 요약만으로도 전체 값이 전달될 수 있습니다.
+- **설정 → 업데이트 → 업데이트 확인**에서 버전을 확인하세요. 회로와 측정 조건을 저장한 뒤 **다운로드 및 설치**를 진행하세요. 설치가 끝날 때까지 강제로 닫지 마세요. Windows에서는 설치 도중 앱이 닫힐 수 있습니다. Mac에서는 설치가 끝나면 앱을 종료하세요.
+- 앱을 다시 열고 버전과 저장한 회로를 확인하세요. **최근 문서와 복구**에서 내부 저장본과 복구 사본을 구분하세요. 공유 파일 원본은 **열기…**에서 선택합니다. 자동으로 이전 버전으로 돌아가지는 않습니다. 복구가 필요하면 작업을 백업하고 공식 배포 목록에서 이전 설치 파일과 해시를 대조하세요.
 
-### Models and limits
+이 앱은 외부 Icarus를 이용한 RTL 실행과 디지털 회로의 논리 합성·물리 배치 및 배선을 지원하지 않습니다. 이 버전의 계산 결과로 레이아웃 검사 완료나 실제 제조 제출 가능 여부를 판단하지 마세요.
 
-- No PDKs, process models or converted models are included. GPDK090 features require a separate local registration of your authorized PDK and a matching circuit file. The external PDK panel shows existing registrations and opens matching circuits. It does not register new PDKs.
-- Qualification depends on the device, bias and observable. Treat results outside the verified range and unqualified results as exploratory. Some gate and body behavior is for reference only. System simulation with gate leakage enabled does not yet converge.
-- Conditions in the original testbench limit the long-window ΣΔ ADC comparison to evidence of agreement between engines. Do not infer converter performance from that interval. Comparisons with Spectre evaluate an independent implementation. They do not establish silicon performance or design sign-off.
-- Layout checks require external tools and rules. Installing a layout tool alone does not enable verification in this distribution.
-
-### AI and data
-
-Chat is available on Mac only and is optional. Check connections under **설정 → AI 및 제공자**.
-
-| Connection | What it can do |
-| --- | --- |
-| Codex | Answer questions |
-| Anthropic, OpenAI or Google API key | Answer questions, propose circuit changes and request simulations |
-
-- **Approval:** You approve circuit changes, simulations and sending a result summary separately. One undo reverts an approved change.
-- **What is sent:** Each question resends the earlier questions, answers and tool results of that conversation. If the model asks, the app also sends the circuit's components, values, connections and analysis settings. Files and waveform samples are not sent. For a run with one or two points, the summary is the whole result.
-- **Private circuits:** Circuits you create or open are limited to questions until you mark them as public. Only a confirmation window in the app can do that. Circuits that use an external PDK or were imported from a netlist cannot be marked.
-- **Caution:** Free-form text goes to the external provider without a separate preview. Keep design files, models, keys and confidential information out of chat. Provider fees may apply.
-
-**Chat in this version has not been checked with a real AI provider (API key).** Circuit editing was tested only with a simulated provider. A real provider may behave differently, so review each change before approving it.
-
-### Long simulations
-
-On Mac, a long transient analysis runs separately from the app. It continues after you close the app, and its progress is shown when you reopen it. The global stop button does not stop it. Cancel it from the long-run notice. This is not yet supported on Windows.
-
-### Updates and recovery
-
-Use **설정 → 업데이트 → 업데이트 확인** to check the current release channel. If this preview is absent, follow the download link above and verify the version and hash before installing manually. For in-app updates, save your circuit, source text and measurement settings before giving consent and clicking **다운로드 및 설치**. The updater checks the signature and target version. Allow installation to finish. Windows may close the app during installation. On Mac, quit once installation completes. Reopen the app and verify the version and your saved circuit.
-
-If verification fails, check the existing version and data. There is no automatic rollback. To recover, back up your work and verify a previous installer from the official releases before using it.
-
-**Recovery copies:** The app does not reopen your last circuit automatically. Choose the saved circuit or its recovery copy under **최근 문서와 복구**. If you undo a part move or an automatic arrangement in a saved circuit, the recovery copy keeps the layout from before the undo. The circuit and values match. The saved copy has the restored layout.
-
-This is a free, closed-source preview. See [LICENSE](LICENSE) for terms and restrictions and [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES) for third-party terms.
+이 앱은 비공개 소스의 무료 시험판입니다. 사용 조건은 [LICENSE](LICENSE), 제3자 구성 요소의 조건은 [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES)를 확인하세요.
